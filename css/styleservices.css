@@ -1,0 +1,822 @@
+/* ==========================================================================
+   Global Variables & Base Structural Styles
+   ========================================================================== */
+:root {
+    --bg-white: #ffffff;
+    --text-black: #000000;
+    --text-muted: #333333;
+    --brand-red: #C1272D; /* Vibrant red from the pyramid icon logo */
+    --accent-gray: #f9f9f9;
+    --border-color: #e5e5e5;
+    --font-heading: 'Oswald', sans-serif;
+    --font-body: 'Roboto', sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-body);
+    color: var(--text-muted);
+    background-color: var(--bg-white);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* ==========================================================================
+   Header and Responsive Navigation Bar
+   ========================================================================== */
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background-color: var(--bg-white);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+}
+
+.logo-area {
+    display: flex;
+    align-items: center;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--text-black);
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--brand-red);
+}
+
+.nav-links a.btn-nav {
+    background-color: var(--text-black);
+    color: var(--bg-white);
+    padding: 8px 18px;
+    border-radius: 4px;
+    transition: background-color 0.2s ease;
+}
+
+.nav-links a.btn-nav:hover {
+    background-color: var(--brand-red);
+}
+
+/* ==========================================================================
+   Hero Section Layout
+   ========================================================================== */
+.hero {
+    padding: 140px 20px; /* Increased vertical padding to give the background image more breathing room */
+    background-image: linear-gradient(to right, rgba(255, 255, 255, 0.95) 40%, rgba(255, 255, 255, 0.4) 100%), 
+                      url('/Images/Services/hero-bg.png');
+    background-size: cover;       /* Ensures the image dynamically scales to fill the entire area */
+    background-position: center;  /* Centers the image so it crops gracefully on smaller screens */
+    background-repeat: no-repeat; /* Prevents the image from tiling */
+    text-align: left;
+    display: flex;
+    align-items: center;
+}
+
+.hero-container {
+    max-width: 650px; /* Slightly narrowed to keep text beautifully contained over the left gradient fade */
+    position: relative;
+    z-index: 2;
+}
+
+.subtitle {
+    font-family: var(--font-heading);
+    color: var(--brand-red);
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+    font-weight: 700;
+}
+
+.hero h1 {
+    font-family: var(--font-heading);
+    color: var(--text-black);
+    font-size: 3.5rem;
+    line-height: 1.15;
+    text-transform: uppercase;
+    margin-bottom: 25px;
+}
+
+.hero-description {
+    font-size: 1.2rem;
+    color: #444444;
+    margin-bottom: 35px;
+}
+
+.hero-actions {
+    display: flex;
+    gap: 15px;
+}
+
+.btn-primary {
+    display: inline-block;
+    background-color: #BB2421;    /* Updated to your specific rich red color */
+    color: var(--bg-white);
+    text-decoration: none;
+    padding: 14px 28px;
+    font-weight: 500;
+    border-radius: 4px;
+    border: 1px solid #BB2421;    /* Smooths out the edges of the button */
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-primary:hover {
+    background-color: #961b19;    /* Slightly darker red for a hover effect */
+    border-color: #961b19;
+}
+
+.btn-secondary {
+    display: inline-block;
+    background-color: #0E4749;    /* Updated to your specific deep teal/green color */
+    color: var(--bg-white);       /* Switched text color to white so it's readable on the dark background */
+    text-decoration: none;
+    padding: 14px 28px;
+    font-weight: 500;
+    border: 1px solid #0E4749;
+    border-radius: 4px;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-secondary:hover {
+    background-color: #0a3335;    /* Slightly darker teal for a hover effect */
+    border-color: #0a3335;
+}
+
+/* ==========================================================================
+   Services Layout Blocks (Asymmetric Alternating Structure)
+   ========================================================================== */
+.services-section {
+    padding: 60px 20px;
+}
+
+.section-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 80px;
+}
+
+.service-card {
+    display: flex;
+    align-items: center;
+    gap: 50px;
+}
+
+.service-card.reversed {
+    flex-direction: row-reverse;
+}
+
+.service-image-wrapper {
+    flex: 1;
+    min-width: 300px;
+}
+
+.service-image-wrapper img {
+    width: 100%;
+    height: 380px;
+    object-fit: cover;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+.service-content {
+    flex: 1;
+}
+
+.card-tag {
+    display: inline-block;
+    color: var(--brand-red);
+    font-family: var(--font-heading);
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.service-content h3 {
+    font-family: var(--font-heading);
+    color: var(--text-black);
+    font-size: 2rem;
+    line-height: 1.2;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+}
+
+.service-content p {
+    margin-bottom: 15px;
+    color: #4a4a4a;
+}
+
+.card-links {
+    margin-top: 25px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.link-learn {
+    color: var(--text-black);
+    text-decoration: underline;
+    font-weight: 500;
+}
+
+.link-schedule {
+    color: var(--text-black);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+.link-schedule:hover {
+    color: var(--brand-red);
+}
+
+/*Contact.html*/
+.contact-page-wrapper {
+    padding: 120px 20px 80px 20px; /* Top padding keeps content cleanly below fixed nav bars */
+    background-color: #e5e7eb;     /* Soft slate light gray page background matches design layout */
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.contact-page-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1.1fr; /* Splitting the column panels down the middle balance */
+    gap: 60px;
+    align-items: center;
+}
+
+/* Left Column Panel Typography */
+.contact-info-panel .panel-tag {
+    font-size: 0.95rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    color: #555555;
+    margin-bottom: 8px;
+}
+
+.contact-info-panel h2 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 3.5rem;
+    text-transform: uppercase;
+    color: #000000;
+    margin: 0 0 20px 0;
+    line-height: 1.1;
+}
+
+.contact-info-panel .panel-description {
+    font-size: 1.05rem;
+    color: #444444;
+    line-height: 1.6;
+    margin-bottom: 30px;
+}
+
+.btn-panel-black {
+    background-color: #000000;
+    color: #ffffff;
+    border: none;
+    padding: 12px 28px;
+    font-family: 'Oswald', sans-serif;
+    text-transform: uppercase;
+    font-size: 1rem;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+}
+
+.btn-panel-black:hover {
+    opacity: 0.85;
+}
+
+/* Custom Navigation Highlight Overrides */
+.nav-contact-btn.active {
+    background-color: #BB2421;
+    color: #ffffff !important;
+    padding: 8px 16px;
+    border-radius: 4px;
+}
+
+/* ==========================================================================
+   Testimonials and Section Intermediaries
+   ========================================================================== */
+.trust-banner {
+    background-color: var(--accent-gray);
+    padding: 40px 20px;
+    text-align: center;
+    border-top: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.trust-banner h2 {
+    font-family: var(--font-heading);
+    color: var(--text-black);
+    font-size: 1.6rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* ==========================================================================
+   Testimonials Section Container Tighten-up
+   ========================================================================== */
+.testimonials-section {
+    padding: 40px 20px;        /* Forces tight vertical section padding */
+    background-color: #0E4749; 
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Overrides the global 80px flex-gap just for this section container */
+.testimonials-section .section-container {
+    gap: 0px !important;       /* Destroys any hidden structural padding blocks */
+    display: flex;
+    flex-direction: column;
+}
+
+/* "Real Results" Heading Styling */
+.subtitle-center {
+    font-family: 'Oswald', sans-serif;
+    color: #ffffff;            
+    font-size: 1.4rem;         
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    text-align: center;
+    font-weight: 700;
+    
+    /* Strict spacing reset */
+    margin: 0 !important;
+    padding: 0 !important;
+    line-height: 1.2;
+}
+
+/* "From Real Clients" Heading Styling */
+.section-heading-center {
+    font-family: 'Oswald', sans-serif;
+    color: #BB2421;            
+    font-size: 3rem;           
+    text-align: center;
+    text-transform: uppercase;
+    
+    /* Strict spacing reset */
+    margin: 4px 0 8px 0 !important; /* Pulls it extremely close to top text, adds slight breathing room below */
+    padding: 0 !important;
+    line-height: 1.0;          /* Tighter line-height to crush extra vertical spacing */
+}
+
+/* Description paragraph underneath headings */
+.section-subtext-center {
+    text-align: center;
+    max-width: 600px;
+    font-size: 1.1rem;
+    color: #e5e7eb;            
+    padding: 0 10px;           
+    
+    /* Strict spacing reset */
+    margin: 0 auto 20px auto !important; /* Brings the card grid below it directly upwards */
+}
+
+/* The Grid Layout holding the cards */
+.testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* The Individual Review Cards */
+.review-card {
+    background-color: #f9f9f9; /* Light gray background so cards pop off the teal */
+    border: 1px solid #e5e5e5;
+    padding: 35px;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2); /* Deep shadow layout drop */
+}
+
+.stars {
+    color: #f39c12;            /* Amber Gold Stars */
+    margin-bottom: 15px;
+    font-size: 1.2rem;
+}
+
+.review-text {
+    font-style: italic;
+    color: #1a1a1a;            /* Crisp off-black text inside the light card */
+    margin-bottom: 25px;
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+.reviewer-info strong {
+    display: block;
+    color: #000000;            /* Bold Name */
+    font-size: 1rem;
+}
+
+.reviewer-info span {
+    font-size: 0.85rem;
+    color: #555555;            /* Muted subtitle position info */
+}
+
+/* ==========================================================================
+   Clean Design Contact Form Block
+   ========================================================================== */
+/* ==========================================================================
+   Contact Section (Teal Card Container - Horizontal Desktop Layout)
+   ========================================================================== */
+.contact-section {
+    padding: 80px 20px;
+    background-color: var(--accent-gray); /* Main section background remains light gray */
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* The actual isolated container gets the dark teal box treatment */
+.contact-container {
+    max-width: 850px;                     /* Widened slightly to give horizontal fields room */
+    margin: 0 auto;
+    background-color: #0E4749;            /* Only this box area is teal */
+    padding: 50px 40px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+.contact-header {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.contact-header .subtitle-center {
+    color: #ffffff !important;
+    margin-bottom: 2px !important;
+}
+
+.contact-header h2 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 2.8rem;
+    text-transform: uppercase;
+    color: #ffffff;
+    margin: 0 !important;
+    line-height: 1.1;
+}
+
+.contact-header h2 .red-text {
+    color: #BB2421;
+    display: inline-block;
+}
+
+.contact-info-panel .red-text {
+    color: #BB2421;
+    display: inline-block;
+}
+
+.contact-header p {
+    color: #e5e7eb;
+    margin-top: 10px;
+    font-size: 1.05rem;
+}
+
+/* Horizontal Form Mechanics */
+.lead-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-row {
+    display: flex;
+    gap: 20px;                           /* Puts side-by-side spacing between Name and Email */
+    width: 100%;
+}
+
+.form-row .form-group {
+    flex: 1;                             /* Forces Name and Email to split the row 50/50 evenly */
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form-group label {
+    font-weight: 500;
+    font-size: 0.95rem;
+    color: #ffffff;
+}
+
+.lead-form input,
+.lead-form textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cccccc;
+    border-radius: 4px;
+    font-family: 'Roboto', sans-serif;
+    font-size: 1rem;
+    background-color: #ffffff;
+    color: #000000;
+    box-sizing: border-box;
+}
+
+.lead-form input:focus,
+.lead-form textarea:focus {
+    outline: none;
+    border-color: #BB2421;
+}
+
+.btn-submit {
+    background-color: #BB2421;
+    color: #ffffff;
+    border: none;
+    padding: 14px;
+    font-size: 1.1rem;
+    font-family: 'Oswald', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 500;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    margin-top: 5px;
+    align-self: flex-start;              /* Keeps the submit button cleanly sized on the left */
+    padding-left: 40px;
+    padding-right: 40px;
+}
+
+.btn-submit:hover {
+    background-color: #961b19;
+}
+
+/* ==========================================================================
+   Main Footer Structure
+   ========================================================================== */
+/* ==========================================================================
+   Updated Footer Structure (Dark Teal Layout)
+   ========================================================================== */
+.main-footer {
+    background-color: #0E4749;     /* Full footer background changed to dark teal */
+    border-top: 1px solid rgba(255, 255, 255, 0.1); /* Subtle transparent top border line */
+    padding: 60px 20px 20px 20px;
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 2fr repeat(2, 1fr);
+    gap: 40px;
+    margin-bottom: 40px;
+}
+
+.brand-col .footer-logo-img {
+    margin-bottom: 20px;
+    /* If your logo has dark text that gets lost on teal, you can add this line to flip it white: */
+    /* filter: brightness(0) invert(1); */
+}
+
+/* Base text color adjustments for contact data */
+.footer-address, .footer-contact {
+    color: #e5e7eb;                /* Soft light gray text */
+    font-size: 0.9rem;
+    margin-bottom: 15px;
+    line-height: 1.5;
+}
+
+/* Title headings inside columns */
+.footer-column h4 {
+    font-family: 'Oswald', sans-serif;
+    color: #ffffff;                /* Pure white headings */
+    text-transform: uppercase;
+    font-size: 1.1rem;
+    margin-bottom: 20px;
+    letter-spacing: 0.5px;
+}
+
+.footer-column ul {
+    list-style: none;
+}
+
+.footer-column ul li {
+    margin-bottom: 12px;
+}
+
+/* Links inside the menu categories */
+.footer-column ul li a {
+    text-decoration: none;
+    color: #cbd5e1;                /* Smooth light gray link states */
+    font-size: 0.95rem;
+    transition: color 0.2s ease;
+}
+
+.footer-column ul li a:hover {
+    color: #BB2421;                /* Accent red transitions on hover links */
+}
+
+/* Bottom copyright bar layout splits */
+.footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.1); /* Separating line above copyright */
+    padding-top: 20px;
+}
+
+.bottom-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.85rem;
+    color: #9ca3af;                /* Balanced text alignment */
+}
+
+.footer-legal a {
+    color: #9ca3af;                /* Muted light gray legal links */
+    text-decoration: none;
+    margin-left: 20px;
+}
+
+.footer-legal a:hover {
+    color: #BB2421;                /* Accent red transitions on hover */
+}
+
+/* ==========================================================================
+   Alternating Service Card Backgrounds
+   ========================================================================== */
+
+/* Target every second card (Card 2, Card 4, etc.) to give it the teal background */
+.services-section .service-card:nth-child(even) {
+    background-color: #0E4749;
+    
+    /* Add padding and rounded corners so the background color wraps beautifully */
+    padding: 40px;
+    border-radius: 16px;
+    
+    /* Subtle shadow to give the dark block depth */
+    box-shadow: 0 10px 30px rgba(14, 71, 73, 0.15);
+}
+
+/* Change the text elements inside the teal cards to white for readability */
+.services-section .service-card:nth-child(even) .card-tag {
+    color: #ffffff; /* Overriding the red tag to white */
+    opacity: 0.9;
+}
+
+.services-section .service-card:nth-child(even) .service-content h3 {
+    color: #ffffff; /* White headings */
+}
+
+.services-section .service-card:nth-child(even) .service-content p {
+    color: #e5e7eb; /* Soft, readable light gray for body text */
+}
+
+.services-section .service-card:nth-child(even) .card-links a {
+    color: #ffffff; /* White links */
+}
+
+.services-section .service-card:nth-child(even) .link-schedule:hover {
+    color: #BB2421; /* Accent red hover state inside the dark card */
+}
+
+/* ==========================================================================
+   Media Queries for Seamless Tablet and Mobile Viewports
+   ========================================================================== */
+@media (max-width: 1024px) and (min-width: 769px) {
+    .testimonials-grid {
+        display: grid;
+        /* Strictly enforces a 2-column layout on tablets */
+        grid-template-columns: repeat(2, 1fr); 
+        gap: 25px;
+    }
+
+    /* Makes the 3rd review card beautifully stretch across both columns on the bottom row */
+    .review-card:nth-child(3) {
+        grid-column: span 2; 
+    }
+
+    /*Contact.html*/
+
+    .contact-page-container {
+        gap: 30px;
+    }
+    .contact-info-panel h2 {
+        font-size: 2.8rem;
+    }
+}
+@media (max-width: 992px) {
+    .hero h1 {
+        font-size: 2.8rem;
+    }
+    .service-card, .service-card.reversed {
+        flex-direction: column;
+        gap: 30px;
+    }
+    .service-image-wrapper {
+        width: 100%;
+    }
+    .service-image-wrapper img {
+        height: 300px;
+    }
+}
+
+@media (max-width: 768px) {
+    /* --- Your original responsive elements --- */
+    .nav-container {
+        flex-direction: column;
+        gap: 15px;
+    }
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+    .footer-container {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+    .bottom-container {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+    .footer-legal a {
+        margin: 0 10px;
+    }
+
+    /* --- Force Testimonials Grid into a Column layout --- */
+    .testimonials-section {
+        padding: 40px 15px;    /* Snugger spacing around the section */
+    }
+    
+    .section-heading-center {
+        font-size: 2.2rem;     /* Safely shrinks the huge red header text */
+    }
+    
+    .subtitle-center {
+        font-size: 1.2rem;     /* Scales down the white subtitle */
+    }
+
+    .testimonials-grid {
+        display: flex;         /* Switches from Grid to Flexbox */
+        flex-direction: column;/* Forces the items to stack in a vertical column */
+        gap: 20px;             /* Adds clean vertical spacing between each card */
+        width: 100%;
+    }
+    
+    .review-card {
+        width: 100%;           /* Makes sure every card takes up the full width available */
+        padding: 20px;         /* Compact padding inside mobile cards */
+        box-sizing: border-box;
+    }
+
+    /*Contact.html*/
+    .contact-page-wrapper {
+        padding-top: 100px;
+    }
+    
+    .contact-page-container {
+        grid-template-columns: 1fr; /* Collapses the side-by-side design down into 1 standard column */
+        gap: 50px;
+    }
+    
+    .contact-info-panel {
+        text-align: center;
+    }
+    
+    .contact-info-panel h2 {
+        font-size: 2.5rem;
+    }
+}
